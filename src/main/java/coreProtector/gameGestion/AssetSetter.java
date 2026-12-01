@@ -108,9 +108,40 @@ public class AssetSetter {
 
 
 
+
+
            gp.monster[i] = new OakWoodEntity(gp);
            gp.monster[i].worldx=x*gp.tileSize;
            gp.monster[i].worldy=y*gp.tileSize;
+
+        }
+
+        for (int i = 45; i < 75 ; i++) {
+            int x =   125;
+
+            int y =   125;
+
+            while (((x>=122 && x<=128) && ( y<=145 && y>= 105)) || ((y>=131 && y<=122) && ( x<=145 && x>= 105))  ){
+                x =   rd.nextInt(105,145);
+
+                y =   rd.nextInt(105,145);
+                for (int j = 0; j < gp.monster.length; j++) {
+                    if(gp.monster[i] !=null && gp.monster[i].worldx == x * gp.tileSize && (gp.monster[i].worldy ==y* gp.tileSize || gp.monster[i].worldy == (y+1) * gp.tileSize )){
+                        x =   rd.nextInt(105,145);
+
+                        y =   rd.nextInt(105,145);
+                    }
+                }
+
+            }
+
+
+
+
+
+            gp.monster[i] = new StoneEntity(gp);
+            gp.monster[i].worldx=x*gp.tileSize;
+            gp.monster[i].worldy=y*gp.tileSize;
 
         }
 

@@ -57,6 +57,11 @@ public class TileManager {
         setup(17,"01_path_10", false);
         setup(18,"01_path_11", false);
         setup(19,"01_path_12", false);
+        setup(20, "02_hardborder_0",true);
+        setup(21, "02_hardborder_1",true);
+        setup(22, "02_hardborder_2",true);
+        setup(23, "02_hardborder_3",true);
+        setup(24, "02_softborder_00",false);
 
 
 

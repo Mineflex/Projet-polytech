@@ -20,7 +20,7 @@ public void setDefaultTime(){
     frameCounter = 0;
     day = 0;
     hour = 15;
-    min = 25 ;
+    min = 30 ;
 }
 
     public  void date( ){
@@ -30,7 +30,7 @@ public void setDefaultTime(){
         if (frameCounter == 60){
 
             frameCounter = 0;
-            min += 1;
+            min += 2;
         }
 
         if (min == 60){

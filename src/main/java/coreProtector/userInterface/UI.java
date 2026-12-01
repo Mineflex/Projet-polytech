@@ -1,6 +1,10 @@
 package coreProtector.userInterface;
 import coreProtector.entity.Entity;
 import coreProtector.entity.Player;
+import coreProtector.entity.defenses.Canon;
+import coreProtector.entity.defenses.FlameThrower;
+import coreProtector.entity.defenses.StoneWall;
+import coreProtector.entity.defenses.WoodWall;
 import coreProtector.gameGestion.*;
 
 import javax.imageio.ImageIO;
@@ -814,8 +818,72 @@ public class UI {
                                 }
                             }
                             if (isPlacingDef==true && defType !="upgrade"){
-                                dManager.addDefense(defType, col * gp.tileSize, row * gp.tileSize);
                                 isPlacingDef = false;
+
+                                Player p = gp.player;
+
+                                ArrayList<Integer> placeCost= new ArrayList<Integer>();
+
+
+                                switch (defType){
+                                    case "canon":
+                                        Canon defenseClass1 = new Canon(gp);
+
+                                         placeCost = defenseClass1.builtCost;
+
+                                        break;
+
+
+                                    case "wall" :
+                                        WoodWall defenseClass2 = new WoodWall(gp);
+
+                                        placeCost = defenseClass2.builtCost;
+
+                                        break;
+
+                                    case "flameThrower":
+                                        FlameThrower defenseClass3 = new FlameThrower(gp);
+
+                                        placeCost = defenseClass3.builtCost;
+
+                                        break;
+                                }
+
+
+
+
+
+
+                                if (
+                                        p.goldCoin >= placeCost.get(0) &&
+                                                p.oak>=placeCost.get(1) &&
+                                                p.birch>= placeCost.get(2) &&
+                                                p.darkOak>=placeCost.get(3) &&
+                                                p.cherryWood>=placeCost.get(4) &&
+                                                p.woodBrazier>=placeCost.get(5) &&
+                                                p.chargedWood>=placeCost.get(6) &&
+                                                p.rock>=placeCost.get(7)&&
+                                                p.iron>= placeCost.get(8) &&
+                                                p.titane>=placeCost.get(9) &&
+                                                p.rubis >= placeCost.get(10) &&
+                                                p.onyx>=placeCost.get(11)
+                                ){
+
+                                    p.goldCoin -= placeCost.get(0) ;
+                                    p.oak-=placeCost.get(1);
+                                    p.birch-=placeCost.get(2);
+                                    p.darkOak-=placeCost.get(3);
+                                    p.cherryWood-=placeCost.get(4) ;
+                                    p.woodBrazier-=placeCost.get(5) ;
+                                    p.chargedWood-=placeCost.get(6) ;
+                                    p.rock-=placeCost.get(7);
+                                    p.iron-= placeCost.get(8);
+                                    p.titane-=placeCost.get(9);
+                                    p.rubis -= placeCost.get(10);
+                                    p.onyx-=placeCost.get(11);
+                                    dManager.addDefense(defType, col * gp.tileSize, row * gp.tileSize);
+
+                                }
 
                             }
 

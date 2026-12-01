@@ -31,6 +31,22 @@ public class WoodWall extends Entity {
         maxLevel=2;
 
         nextLevel = new StoneWall(gp);
+        builtCost = new ArrayList<>(
+                Arrays.asList(
+                        0, //gold
+                        10 , //oak
+                        0, //birch
+                        0 , //dark
+                        0 , //cherry
+                        0 , //brazier
+                        0 ,//charged wood
+                        0 , //rock
+                        0,//iron
+                        0,//titane
+                        0, //rubis
+                        0 // onyx
+                )
+        );
         upCost = new ArrayList<>(
                 Arrays.asList(
                         3, //gold

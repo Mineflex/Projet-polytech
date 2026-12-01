@@ -37,6 +37,22 @@ public class Canon extends Entity {
         hitBox=new Rectangle(0 + gp.scale *8*sizeMultiplier,0 + gp.scale *8*sizeMultiplier ,gp.scale*16*sizeMultiplier,gp.scale*16*sizeMultiplier);
         hitBoxDefaultY=hitBox.y;
         projectile=  new CanonBall(gp);
+        builtCost = new ArrayList<>(
+                Arrays.asList(
+                        0, //gold
+                        10 , //oak
+                        0, //birch
+                        0 , //dark
+                        0 , //cherry
+                        0 , //brazier
+                        0 ,//charged wood
+                        0 , //rock
+                        0,//iron
+                        0,//titane
+                        0, //rubis
+                        0 // onyx
+                )
+        );
         upCost = new ArrayList<>(
                 Arrays.asList(
                         3, //gold

@@ -36,18 +36,16 @@ public class DefenseManager {
                     switch (type){
                         case "canon":
                             gp.defense[i] = new Canon(gp);
-                            gp.player.oak -= 10;
 
                             break;
 
                         case "flameThrower":
                             gp.defense[i] = new FlameThrower(gp);
-                            gp.player.woodBrazier -= 10;
 
                             break;
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
-                            gp.player.oak -= 15;
+
                             break;
                     }
 
@@ -61,18 +59,16 @@ public class DefenseManager {
                     switch (type){
                         case "canon":
                             gp.defense[i] = new Canon(gp);
-                            gp.player.oak -= 10;
 
                             break;
 
                         case "flameThrower":
                             gp.defense[i] = new FlameThrower(gp);
-                            gp.player.woodBrazier -= 10;
 
                             break;
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
-                            gp.player.oak -= 15;
+
                             break;
                     }
 
@@ -87,18 +83,16 @@ public class DefenseManager {
                     switch (type){
                         case "canon":
                             gp.defense[i] = new Canon(gp);
-                            gp.player.oak -= 10;
 
                             break;
 
                         case "flameThrower":
                             gp.defense[i] = new FlameThrower(gp);
-                            gp.player.woodBrazier -= 10;
 
                             break;
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
-                            gp.player.oak -= 15;
+
                             break;
                     }
 
@@ -113,19 +107,17 @@ public class DefenseManager {
                     switch (type){
                         case "canon":
                             gp.defense[i] = new Canon(gp);
-                            gp.player.oak -= 10;
 
                             break;
 
                         case "flameThrower":
                             gp.defense[i] = new FlameThrower(gp);
-                            gp.player.woodBrazier -= 10;
 
                             break;
 
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
-                            gp.player.oak -= 15;
+
                             break;
                     }
 

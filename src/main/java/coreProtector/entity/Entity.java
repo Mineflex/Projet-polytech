@@ -47,6 +47,7 @@ public class Entity {
     public int maxLevel=3;
     public Entity nextLevel;
 
+    public ArrayList<Integer>  builtCost;
     public ArrayList<Integer> upCost;
     public Entity(GamePanel gp){
         this.gp=gp;

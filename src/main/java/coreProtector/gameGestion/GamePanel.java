@@ -149,6 +149,9 @@ public class GamePanel extends JPanel implements  Runnable{
             if (defense[i] != null) {
                 defense[i].update();
             }
+            if (defense[i] !=null && defense[i].life<=0) {
+                defense[i]=null;
+            }
         }
 
         for (int i =0; i < monster.length; i++){

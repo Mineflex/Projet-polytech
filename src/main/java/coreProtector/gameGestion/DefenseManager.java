@@ -2,6 +2,7 @@ package coreProtector.gameGestion;
 
 import coreProtector.entity.defenses.Canon;
 import coreProtector.entity.defenses.FlameThrower;
+import coreProtector.entity.defenses.PricklyGround;
 import coreProtector.entity.defenses.WoodWall;
 
 import javax.imageio.ImageIO;
@@ -47,6 +48,9 @@ public class DefenseManager {
                             gp.defense[i] = new WoodWall(gp);
 
                             break;
+                        case "pricklyGround":
+                            gp.defense[i] = new PricklyGround(gp);
+                            break;
                     }
 
 
@@ -69,6 +73,9 @@ public class DefenseManager {
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
 
+                            break;
+                        case "pricklyGround":
+                            gp.defense[i] = new PricklyGround(gp);
                             break;
                     }
 
@@ -94,6 +101,9 @@ public class DefenseManager {
                             gp.defense[i] = new WoodWall(gp);
 
                             break;
+                        case "pricklyGround":
+                            gp.defense[i] = new PricklyGround(gp);
+                            break;
                     }
 
 
@@ -118,6 +128,9 @@ public class DefenseManager {
                         case "wall":
                             gp.defense[i] = new WoodWall(gp);
 
+                            break;
+                        case "pricklyGround":
+                            gp.defense[i] = new PricklyGround(gp);
                             break;
                     }
 

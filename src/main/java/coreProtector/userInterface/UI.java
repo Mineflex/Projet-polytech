@@ -1,10 +1,9 @@
 package coreProtector.userInterface;
-import coreProtector.entity.Entity;
 import coreProtector.entity.Player;
 import coreProtector.entity.defenses.Canon;
 import coreProtector.entity.defenses.FlameThrower;
-import coreProtector.entity.defenses.StoneWall;
 import coreProtector.entity.defenses.WoodWall;
+import coreProtector.entity.defenses.PricklyGround;
 import coreProtector.gameGestion.*;
 
 import javax.imageio.ImageIO;
@@ -118,7 +117,7 @@ public class UI {
             wall =ImageIO.read(getClass().getResourceAsStream("/defense/wall/wood_wall_0.png"));
             //catapult (si on a le temps)
             //slingshot =
-            //pricklyGround =
+            pricklyGround = ImageIO.read(getClass().getResourceAsStream("/defense/PricklyGround/pikpik_lvl1.png"));
             spearThrower =ImageIO.read(getClass().getResourceAsStream("/defense/upgrade.png"));
 
             //DEF8 (si on a le temps)
@@ -741,6 +740,10 @@ public class UI {
                     isPlacingDef = true;
                     gp.mouseH.mousePressedVar = false;
                     defType="flameThrower";
+                }else if (btnPricklyGround.contains(mousePoint) && gp.player.oak >= 15) {
+                    isPlacingDef = true;
+                    gp.mouseH.mousePressedVar = false;
+                    defType="pricklyGround";
 
                 }else if (btnWall.contains(mousePoint) && gp.player.oak >= 15) {
                     isPlacingDef = true;
@@ -845,6 +848,13 @@ public class UI {
                                         FlameThrower defenseClass3 = new FlameThrower(gp);
 
                                         placeCost = defenseClass3.builtCost;
+
+                                        break;
+
+                                    case "pricklyGround":
+                                        PricklyGround defenseClass4 = new PricklyGround(gp);
+
+                                        placeCost = defenseClass4.builtCost;
 
                                         break;
                                 }

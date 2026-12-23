@@ -20,7 +20,6 @@ public class Main {
         window.setResizable(false);
 
 
-
         // on applique le panel CF GamePanel
          GamePanel gamePanel= new GamePanel();
         window.add(gamePanel);

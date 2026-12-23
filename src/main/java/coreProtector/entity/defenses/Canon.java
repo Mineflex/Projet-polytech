@@ -46,7 +46,7 @@ public class Canon extends Entity {
                         0 , //cherry
                         0 , //brazier
                         0 ,//charged wood
-                        0 , //rock
+                        10 , //rock
                         0,//iron
                         0,//titane
                         0, //rubis
@@ -63,7 +63,7 @@ public class Canon extends Entity {
                         0 , //brazier
                         0 ,//charged wood
                         10, //rock
-                        5,//iron
+                        10,//iron
                         0,//titane
                         0, //rubis
                         0 // onyx

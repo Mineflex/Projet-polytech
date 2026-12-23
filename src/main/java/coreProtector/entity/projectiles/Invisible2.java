@@ -11,7 +11,7 @@ public class Invisible2 extends Projectile {
 
         hitBoxDefaultX = 30;
         hitBoxDefaultY =30;
-        name="Invisible";
+        name="Invisible2";
         speed=0;
         maxLife=10;
         life=maxLife;

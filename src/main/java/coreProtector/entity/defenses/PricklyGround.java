@@ -20,6 +20,9 @@ public class PricklyGround extends Entity{
         projectile= new Invisible1(gp);
 
         name= "Prickly Ground";
+        level=1;
+        maxLevel=2;
+
         speed =0;
         maxLife=60;
         life=maxLife;
@@ -29,7 +32,7 @@ public class PricklyGround extends Entity{
         this.gp=gp;
         hitBox=new Rectangle(0 ,0  ,0,0);
         hitBoxDefaultY=hitBox.y;
-
+        nextLevel = new PricklyGround2(gp);
         builtCost = new ArrayList<>(
                 Arrays.asList(
                         0, //gold
@@ -41,6 +44,22 @@ public class PricklyGround extends Entity{
                         0 ,//charged wood
                         0 , //rock
                         0,//iron
+                        0,//titane
+                        0, //rubis
+                        0 // onyx
+                )
+        );
+        upCost = new ArrayList<>(
+                Arrays.asList(
+                        3, //gold
+                        5 , //oak
+                        0, //birch
+                        0 , //dark
+                        0 , //cherry
+                        0 , //brazier
+                        0 ,//charged wood
+                        5, //rock
+                        10,//iron
                         0,//titane
                         0, //rubis
                         0 // onyx

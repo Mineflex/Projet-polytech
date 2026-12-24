@@ -11,7 +11,7 @@ public class PlayerXP   {
     public double nextLevel;
     public  int cPAvailable;
     public int cPUsed;
-public int playerExPoSave;
+    public double playerExPoSave;
     public PlayerXP(GamePanel gp){
         this.gp=gp;
     }
@@ -22,12 +22,12 @@ public int playerExPoSave;
         playerExPo=0;
         playerExPoSave=0;
         nextLevel=100;
-        cPAvailable=0;
+        cPAvailable=100;
         cPUsed=0;
     }
     public void updateExperience(double amount) {
-        playerExPo += amount;
-        playerExPoSave+=amount;
+        playerExPo = playerExPo + amount*gp.player.expMultiplier;
+        playerExPoSave = playerExPoSave + amount*gp.player.expMultiplier;
 
 
         while (playerExPo >= nextLevel) {

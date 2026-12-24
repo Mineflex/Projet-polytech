@@ -26,11 +26,27 @@ public class UI {
     public boolean showControl;
     public boolean uiInventory;
     public boolean uiGameover;
+
     public Rectangle btnSeeHealthBar;
-    public Rectangle btnSpeedUpgrade;
-    public Rectangle btnEnduranceUpgrade;
-    public Rectangle btnStrengthUpgrade;
+    public Rectangle btnSpeedUpgrade1;
+    public Rectangle btnSpeedUpgrade2;
+    public Rectangle btnSpeedUpgrade3;
+    public Rectangle btnSpeedUpgrade4;
+    public Rectangle btnEnduranceUpgrade1;
+    public Rectangle btnEnduranceUpgrade2;
+    public Rectangle btnEnduranceUpgrade3;
+    public Rectangle btnEnduranceUpgrade4;
+    public Rectangle btnStrengthUpgrade1;
+    public Rectangle btnStrengthUpgrade2;
+    public Rectangle btnStrengthUpgrade3;
+    public Rectangle btnStrengthUpgrade4;
+    public Rectangle btnExpUpgrade1;
+    public Rectangle btnExpUpgrade2;
+    public Rectangle btnExpUpgrade3;
+    public Rectangle btnExpUpgrade4;
     public Rectangle btnRFortune;
+
+
     public Rectangle btnGoldFortune;
 
 
@@ -129,10 +145,26 @@ public class UI {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        btnSeeHealthBar = new Rectangle(50, 60, 200, 50); // x, y, largeur, hauteur
-        btnSpeedUpgrade = new Rectangle(300, 60, 200, 50); // x, y, largeur, hauteur
-        btnEnduranceUpgrade = new Rectangle(550, 60, 200, 50); // x, y, largeur, hauteur
-        btnStrengthUpgrade = new Rectangle(800 , 60 ,200,50);
+        btnSeeHealthBar = new Rectangle(gp.screenWidth/2 - 100, gp.screenHeight - 80, 200, 50); // x, y, largeur, hauteur
+        btnSpeedUpgrade1 = new Rectangle(300, 60, 200, 50); // x, y, largeur, hauteur
+        btnSpeedUpgrade2 = new Rectangle(300, 120, 200, 50);
+        btnSpeedUpgrade3 = new Rectangle(300, 180, 200, 50);
+        btnSpeedUpgrade4 = new Rectangle(300, 240, 200, 50);
+        btnEnduranceUpgrade1 = new Rectangle(550, 60, 200, 50); // x, y, largeur, hauteur
+        btnEnduranceUpgrade2 = new Rectangle(550, 120, 200, 50);
+        btnEnduranceUpgrade3 = new Rectangle(550, 180, 200, 50);
+        btnEnduranceUpgrade4 = new Rectangle(550, 240, 200, 50);
+        btnStrengthUpgrade1 = new Rectangle(800 , 60 ,200,50);
+        btnStrengthUpgrade2 = new Rectangle(800 , 120 ,200,50);
+        btnStrengthUpgrade3 = new Rectangle(800 , 180 ,200,50);
+        btnStrengthUpgrade4 = new Rectangle(800 , 240 ,200,50);
+        btnExpUpgrade1 = new Rectangle(50 , 60 ,200,50);
+        btnExpUpgrade2 = new Rectangle(50 , 120 ,200,50);
+        btnExpUpgrade3 = new Rectangle(50 , 180 ,200,50);
+        btnExpUpgrade4 = new Rectangle(50 , 240 ,200,50);
+
+
+
         btnRFortune = new Rectangle(1050,60,200,50);
         btnGoldFortune = new Rectangle(1300, 60, 200, 50);
 
@@ -215,7 +247,7 @@ public class UI {
             g2.setColor(Color.black);
             g2.drawRoundRect( 80, 35 , 500,50,20,20);
             g2.setColor(Color.red);
-            g2.fillRoundRect(80 ,36,499-gp.player.goldCoin,49,20,20);
+            g2.fillRoundRect(80 ,36,499,49,20,20);
         }
         g2.setColor(Color.black);
         g2.drawRoundRect(100, 85, 300, 20, 10, 10);
@@ -280,32 +312,54 @@ public class UI {
         g2.setColor(Color.white);
         g2.drawString("Point disponible : " + gp.playerXP.cPAvailable,  1300, 50);
 
-
         g2.setColor(Color.WHITE);
         g2.draw(btnSeeHealthBar);
 
         g2.setColor(Color.WHITE);
-        g2.draw(btnSpeedUpgrade);
+        g2.draw(btnStrengthUpgrade1);
+        g2.draw(btnStrengthUpgrade2);
+        g2.draw(btnStrengthUpgrade3);
+        g2.draw(btnStrengthUpgrade4);
 
-        g2.setColor(Color.WHITE);
-        g2.draw(btnEnduranceUpgrade);
-
-        g2.setColor(Color.WHITE);
-        g2.draw(btnStrengthUpgrade);
+        g2.draw(btnExpUpgrade1);
+        g2.draw(btnExpUpgrade2);
+        g2.draw(btnExpUpgrade3);
+        g2.draw(btnExpUpgrade4);
 
         g2.setColor(Color.WHITE);
         g2.draw(btnRFortune);
 
+        /* Voie du l'exploration
+         - gold fortune
+         - vitesse 1-4
+         - endurence 1-4
+         */
+
+        g2.setColor(Color.WHITE);
+        g2.draw(btnSpeedUpgrade1);
+        g2.draw(btnSpeedUpgrade2);
+        g2.draw(btnSpeedUpgrade3);
+        g2.draw(btnSpeedUpgrade4);
+
+        g2.setColor(Color.WHITE);
+        g2.draw(btnEnduranceUpgrade1);
+        g2.draw(btnEnduranceUpgrade2);
+        g2.draw(btnEnduranceUpgrade3);
+        g2.draw(btnEnduranceUpgrade4);
+
         g2.setColor(Color.WHITE);
         g2.draw(btnGoldFortune);
 
+        g2.drawArc(gp.screenWidth/2, gp.screenHeight/2, 300,300,0,120);
 
+
+        //Case vie du core
         if (gp.player.canViewHealthBar){
 
 
             g2.setColor(new Color(97, 64, 4, 247));
 
-            g2.fillRect(50, 60, 200, 50);
+            g2.fillRect(btnSeeHealthBar.x, btnSeeHealthBar.y, btnSeeHealthBar.width, btnSeeHealthBar.height);
             g2.setFont(arial_20);
             g2.setColor(Color.white);
             g2.drawString("débloqué !", btnSeeHealthBar.x + 40, btnSeeHealthBar.y + 32);
@@ -315,45 +369,253 @@ public class UI {
             g2.setFont(arial_20);
             g2.drawString("Voir la vie du Core", btnSeeHealthBar.x + 20, btnSeeHealthBar.y + 32);
         }
-        if (gp.player.speedMultiplier<1.32){
+
+        // cases Vitesse
+        if (gp.player.speedMultiplier == 1){
+                g2.setFont(arial_20);
+
+                g2.drawString("Vitesse 1", btnSpeedUpgrade1.x + 20, btnSpeedUpgrade1.y + 32);
+                g2.drawString("Vitesse 2", btnSpeedUpgrade2.x + 20, btnSpeedUpgrade2.y + 32);
+                g2.drawString("Vitesse 3", btnSpeedUpgrade3.x + 20, btnSpeedUpgrade3.y + 32);
+                g2.drawString("Vitesse 4", btnSpeedUpgrade4.x + 20, btnSpeedUpgrade4.y + 32);
+
+        }else if (gp.player.speedMultiplier > 1 && gp.player.speedMultiplier < 1.15){
             g2.setFont(arial_20);
-            g2.drawString("Vitesse + ( "+Math.round((gp.player.speedMultiplier -1)/0.08)+"/4 )", btnSpeedUpgrade.x + 20, btnSpeedUpgrade.y + 32);
-        }else {
+            g2.drawString("Vitesse 2", btnSpeedUpgrade2.x + 20, btnSpeedUpgrade2.y + 32);
+            g2.drawString("Vitesse 3", btnSpeedUpgrade3.x + 20, btnSpeedUpgrade3.y + 32);
+            g2.drawString("Vitesse 4", btnSpeedUpgrade4.x + 20, btnSpeedUpgrade4.y + 32);
 
             g2.setColor(new Color(97, 64, 4, 247));
-
-            g2.fillRect(btnSpeedUpgrade.x, btnSpeedUpgrade.y, 200, 50);
-            g2.setFont(arial_20);
+            g2.fillRect(btnSpeedUpgrade1.x, btnSpeedUpgrade1.y, 200, 50);
             g2.setColor(Color.white);
-            g2.drawString("Max !", btnSpeedUpgrade.x + 40, btnSpeedUpgrade.y + 32);
-        }
-        if (gp.player.maxEndurance<8){
+            g2.drawString("Max !", btnSpeedUpgrade1.x + 40, btnSpeedUpgrade1.y + 32);
+        }else if (gp.player.speedMultiplier > 1.09 && gp.player.speedMultiplier < 1.23){
             g2.setFont(arial_20);
-            g2.drawString("Endurance + ( "+Math.round((gp.player.maxEndurance)-4)+"/4 )", btnEnduranceUpgrade.x + 20, btnEnduranceUpgrade.y + 32);
-        }else {
+            g2.drawString("Vitesse 3", btnSpeedUpgrade3.x + 20, btnSpeedUpgrade3.y + 32);
+            g2.drawString("Vitesse 4", btnSpeedUpgrade4.x + 20, btnSpeedUpgrade4.y + 32);
 
             g2.setColor(new Color(97, 64, 4, 247));
-
-            g2.fillRect(btnEnduranceUpgrade.x, btnEnduranceUpgrade.y, 200, 50);
-            g2.setFont(arial_20);
+            g2.fillRect(btnSpeedUpgrade1.x, btnSpeedUpgrade1.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade2.x, btnSpeedUpgrade2.y, 200, 50);
             g2.setColor(Color.white);
-            g2.drawString("Max !", btnEnduranceUpgrade.x + 40, btnEnduranceUpgrade.y + 32);
-        }
-        if (gp.player.strengthMultiplier<5){
+            g2.drawString("Max !", btnSpeedUpgrade1.x + 40, btnSpeedUpgrade1.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade2.x + 40, btnSpeedUpgrade2.y + 32);
+
+        }else if (gp.player.speedMultiplier > 1.17 && gp.player.speedMultiplier < 1.31){
             g2.setFont(arial_20);
-            g2.drawString("force + ( "+Math.round((gp.player.strengthMultiplier)-1)+"/4 )", btnStrengthUpgrade.x + 20, btnStrengthUpgrade.y + 32);
-        }else {
+            g2.drawString("Vitesse 4", btnSpeedUpgrade4.x + 20, btnSpeedUpgrade4.y + 32);
 
             g2.setColor(new Color(97, 64, 4, 247));
-
-            g2.fillRect(btnStrengthUpgrade.x, btnStrengthUpgrade.y, 200, 50);
-            g2.setFont(arial_20);
+            g2.fillRect(btnSpeedUpgrade1.x, btnSpeedUpgrade1.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade2.x, btnSpeedUpgrade2.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade3.x, btnSpeedUpgrade3.y, 200, 50);
             g2.setColor(Color.white);
-            g2.drawString("Max !", btnStrengthUpgrade.x + 40, btnStrengthUpgrade.y + 32);
-        }
-        if (gp.player.ressourcesFortune<3){
+            g2.drawString("Max !", btnSpeedUpgrade1.x + 40, btnSpeedUpgrade1.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade2.x + 40, btnSpeedUpgrade2.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade3.x + 40, btnSpeedUpgrade3.y + 32);
+
+
+        } else {
             g2.setFont(arial_20);
-            g2.drawString("ressource + ( "+Math.round((gp.player.ressourcesFortune)-1)+"/2 )", btnRFortune.x + 20, btnRFortune.y + 32);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnSpeedUpgrade1.x, btnSpeedUpgrade1.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade2.x, btnSpeedUpgrade2.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade3.x, btnSpeedUpgrade3.y, 200, 50);
+            g2.fillRect(btnSpeedUpgrade4.x, btnSpeedUpgrade4.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnSpeedUpgrade1.x + 40, btnSpeedUpgrade1.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade2.x + 40, btnSpeedUpgrade2.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade3.x + 40, btnSpeedUpgrade3.y + 32);
+            g2.drawString("Max !", btnSpeedUpgrade4.x + 40, btnSpeedUpgrade4.y + 32);
+        }
+
+
+        // Cases endurance
+        if (gp.player.maxEndurance == 4){
+            g2.setFont(arial_20);
+
+            g2.drawString("Endurance 1", btnEnduranceUpgrade1.x + 20, btnEnduranceUpgrade1.y + 32);
+            g2.drawString("Endurance 2", btnEnduranceUpgrade2.x + 20, btnEnduranceUpgrade2.y + 32);
+            g2.drawString("Endurance 3", btnEnduranceUpgrade3.x + 20, btnEnduranceUpgrade3.y + 32);
+            g2.drawString("Endurance 4", btnEnduranceUpgrade4.x + 20, btnEnduranceUpgrade4.y + 32);
+
+        }else if (gp.player.maxEndurance == 5){
+            g2.setFont(arial_20);
+            g2.drawString("Endurance 2", btnEnduranceUpgrade2.x + 20, btnEnduranceUpgrade2.y + 32);
+            g2.drawString("Endurance 3", btnEnduranceUpgrade3.x + 20, btnEnduranceUpgrade3.y + 32);
+            g2.drawString("Endurance 4", btnEnduranceUpgrade4.x + 20, btnEnduranceUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnEnduranceUpgrade1.x, btnEnduranceUpgrade1.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnEnduranceUpgrade1.x + 40, btnEnduranceUpgrade1.y + 32);
+        }else if (gp.player.maxEndurance == 6){
+            g2.setFont(arial_20);
+            g2.drawString("Endurance 3", btnEnduranceUpgrade3.x + 20, btnEnduranceUpgrade3.y + 32);
+            g2.drawString("Endurance 4", btnEnduranceUpgrade4.x + 20, btnEnduranceUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnEnduranceUpgrade1.x, btnEnduranceUpgrade1.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade2.x, btnEnduranceUpgrade2.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnEnduranceUpgrade1.x + 40, btnEnduranceUpgrade1.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade2.x + 40, btnEnduranceUpgrade2.y + 32);
+
+        }else if (gp.player.maxEndurance == 7){
+            g2.setFont(arial_20);
+            g2.drawString("Endurance 4", btnEnduranceUpgrade4.x + 20, btnEnduranceUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnEnduranceUpgrade1.x, btnEnduranceUpgrade1.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade2.x, btnEnduranceUpgrade2.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade3.x, btnEnduranceUpgrade3.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnEnduranceUpgrade1.x + 40, btnEnduranceUpgrade1.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade2.x + 40, btnEnduranceUpgrade2.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade3.x + 40, btnEnduranceUpgrade3.y + 32);
+
+
+        } else {
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnEnduranceUpgrade1.x, btnEnduranceUpgrade1.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade2.x, btnEnduranceUpgrade2.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade3.x, btnEnduranceUpgrade3.y, 200, 50);
+            g2.fillRect(btnEnduranceUpgrade4.x, btnEnduranceUpgrade4.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnEnduranceUpgrade1.x + 40, btnEnduranceUpgrade1.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade2.x + 40, btnEnduranceUpgrade2.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade3.x + 40, btnEnduranceUpgrade3.y + 32);
+            g2.drawString("Max !", btnEnduranceUpgrade4.x + 40, btnEnduranceUpgrade4.y + 32);
+        }
+
+
+        // Cases Force
+        if (gp.player.strengthMultiplier == 1){
+            g2.setFont(arial_20);
+
+            g2.drawString("Force 1", btnStrengthUpgrade1.x + 20, btnStrengthUpgrade1.y + 32);
+            g2.drawString("Force 2", btnStrengthUpgrade2.x + 20, btnStrengthUpgrade2.y + 32);
+            g2.drawString("Force 3", btnStrengthUpgrade3.x + 20, btnStrengthUpgrade3.y + 32);
+            g2.drawString("Force 4", btnStrengthUpgrade4.x + 20, btnStrengthUpgrade4.y + 32);
+
+        }else if (gp.player.strengthMultiplier == 2){
+            g2.setFont(arial_20);
+            g2.drawString("Force 2", btnStrengthUpgrade2.x + 20, btnStrengthUpgrade2.y + 32);
+            g2.drawString("Force 3", btnStrengthUpgrade3.x + 20, btnStrengthUpgrade3.y + 32);
+            g2.drawString("Force 4", btnStrengthUpgrade4.x + 20, btnStrengthUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnStrengthUpgrade1.x, btnStrengthUpgrade1.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnStrengthUpgrade1.x + 40, btnStrengthUpgrade1.y + 32);
+        }else if (gp.player.strengthMultiplier == 3){
+            g2.setFont(arial_20);
+            g2.drawString("Force 3", btnStrengthUpgrade3.x + 20, btnStrengthUpgrade3.y + 32);
+            g2.drawString("Force 4", btnStrengthUpgrade4.x + 20, btnEnduranceUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnStrengthUpgrade1.x, btnStrengthUpgrade1.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade2.x, btnStrengthUpgrade2.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnStrengthUpgrade1.x + 40, btnStrengthUpgrade1.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade2.x + 40, btnStrengthUpgrade2.y + 32);
+
+        }else if (gp.player.strengthMultiplier == 4){
+            g2.setFont(arial_20);
+            g2.drawString("Force 4", btnStrengthUpgrade4.x + 20, btnStrengthUpgrade4.y + 32);
+
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnStrengthUpgrade1.x, btnStrengthUpgrade1.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade2.x, btnStrengthUpgrade2.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade3.x, btnStrengthUpgrade3.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnStrengthUpgrade1.x + 40, btnStrengthUpgrade1.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade2.x + 40, btnStrengthUpgrade2.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade3.x + 40, btnStrengthUpgrade3.y + 32);
+
+
+        } else {
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnStrengthUpgrade1.x, btnStrengthUpgrade1.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade2.x, btnStrengthUpgrade2.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade3.x, btnStrengthUpgrade3.y, 200, 50);
+            g2.fillRect(btnStrengthUpgrade4.x, btnStrengthUpgrade4.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnStrengthUpgrade1.x + 40, btnStrengthUpgrade1.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade2.x + 40, btnStrengthUpgrade2.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade3.x + 40, btnStrengthUpgrade3.y + 32);
+            g2.drawString("Max !", btnStrengthUpgrade4.x + 40, btnStrengthUpgrade4.y + 32);
+        }
+
+        //Case EXP
+        if (gp.player.expMultiplier == 1){
+            g2.setFont(arial_20);
+
+            g2.drawString("EXP 1", btnExpUpgrade1.x + 20, btnExpUpgrade1.y + 32);
+            g2.drawString("EXP 2", btnExpUpgrade2.x + 20, btnExpUpgrade2.y + 32);
+            g2.drawString("EXP 3", btnExpUpgrade3.x + 20, btnExpUpgrade3.y + 32);
+            g2.drawString("EXP 4", btnExpUpgrade4.x + 20, btnExpUpgrade4.y + 32);
+
+        }else if (gp.player.expMultiplier > 1 && gp.player.expMultiplier < 1.99){
+            g2.setFont(arial_20);
+            g2.drawString("EXP 2", btnExpUpgrade2.x + 20, btnExpUpgrade2.y + 32);
+            g2.drawString("EXP 3", btnExpUpgrade3.x + 20, btnExpUpgrade3.y + 32);
+            g2.drawString("EXP 4", btnExpUpgrade4.x + 20, btnExpUpgrade4.y + 32);
+
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnExpUpgrade1.x, btnExpUpgrade1.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnExpUpgrade1.x + 40, btnExpUpgrade1.y + 32);
+        }else if (gp.player.expMultiplier > 1.51 && gp.player.expMultiplier < 2.49){
+            g2.setFont(arial_20);
+            g2.drawString("EXP 3", btnExpUpgrade3.x + 20, btnExpUpgrade3.y + 32);
+            g2.drawString("EXP 4", btnExpUpgrade4.x + 20, btnExpUpgrade4.y + 32);
+
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnExpUpgrade1.x, btnExpUpgrade1.y, 200, 50);
+            g2.fillRect(btnExpUpgrade2.x, btnExpUpgrade2.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnExpUpgrade1.x + 40, btnExpUpgrade1.y + 32);
+            g2.drawString("Max !", btnExpUpgrade2.x + 40, btnExpUpgrade2.y + 32);
+
+        }else if (gp.player.expMultiplier > 2.01 && gp.player.expMultiplier < 2.99){
+            g2.setFont(arial_20);
+            g2.drawString("EXP 4", btnExpUpgrade4.x + 20, btnExpUpgrade4.y + 32);
+
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnExpUpgrade1.x, btnExpUpgrade1.y, 200, 50);
+            g2.fillRect(btnExpUpgrade2.x, btnExpUpgrade2.y, 200, 50);
+            g2.fillRect(btnExpUpgrade3.x, btnExpUpgrade3.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnExpUpgrade1.x + 40, btnExpUpgrade1.y + 32);
+            g2.drawString("Max !", btnExpUpgrade2.x + 40, btnExpUpgrade2.y + 32);
+            g2.drawString("Max !", btnExpUpgrade3.x + 40, btnExpUpgrade3.y + 32);
+
+
+        } else {
+            g2.setFont(arial_20);
+            g2.setColor(new Color(97, 64, 4, 247));
+            g2.fillRect(btnExpUpgrade1.x, btnExpUpgrade1.y, 200, 50);
+            g2.fillRect(btnExpUpgrade2.x, btnExpUpgrade2.y, 200, 50);
+            g2.fillRect(btnExpUpgrade3.x, btnExpUpgrade3.y, 200, 50);
+            g2.fillRect(btnExpUpgrade4.x, btnExpUpgrade4.y, 200, 50);
+            g2.setColor(Color.white);
+            g2.drawString("Max !", btnExpUpgrade1.x + 40, btnExpUpgrade1.y + 32);
+            g2.drawString("Max !", btnExpUpgrade2.x + 40, btnExpUpgrade2.y + 32);
+            g2.drawString("Max !", btnExpUpgrade3.x + 40, btnExpUpgrade3.y + 32);
+            g2.drawString("Max !", btnExpUpgrade4.x + 40, btnExpUpgrade4.y + 32);
+        }
+
+
+        //Case Ressource fortune
+        if (gp.player.ressourcesFortune<2){
+            g2.setFont(arial_20);
+            g2.drawString("Ressource ++", btnRFortune.x + 20, btnRFortune.y + 32);
         }else {
 
             g2.setColor(new Color(97, 64, 4, 247));
@@ -363,9 +625,11 @@ public class UI {
             g2.setColor(Color.white);
             g2.drawString("Max !", btnRFortune.x + 40, btnRFortune.y + 32);
         }
+
+        //Case Gold Fortune
         if (gp.player.goldFortune<2){
             g2.setFont(arial_20);
-            g2.drawString("gold/exp + ( "+Math.round(((gp.player.goldFortune)-1)/0.25)+"/4 )", btnGoldFortune.x + 20, btnGoldFortune.y + 32);
+            g2.drawString("Gold ++", btnGoldFortune.x + 20, btnGoldFortune.y + 32);
         }else {
 
             g2.setColor(new Color(97, 64, 4, 247));
@@ -409,10 +673,12 @@ public class UI {
         g2.drawString("Statistique", 100,  200);
         g2.setFont(arial_28_Bold);
         g2.drawString("Endurance : "+gp.player.maxEndurance, 40,  260);
-        g2.drawString("Speed : "+gp.player.speedMultiplier,  40,  310);
-        g2.drawString("Gold Fortune : × "+ gp.player.goldFortune, 40,  360);
-        g2.drawString("Ressources Fortune : × "+gp.player.ressourcesFortune,  40,  410);
-        g2.drawString("Core Health : "+gp.player.health,  40,  460);
+        g2.drawString("Vitesse : "+gp.player.speedMultiplier,  40,  310);
+        g2.drawString("Force : "+gp.player.strengthMultiplier,  40,  360);
+        g2.drawString("Gold Fortune : × "+ gp.player.goldFortune, 40,  410);
+        g2.drawString("Ressources Fortune : × "+gp.player.ressourcesFortune,  40,  460);
+        g2.drawString("Multiplicateur d'EXP : "+gp.player.expMultiplier,  40,  510);
+        g2.drawString("Vie du Core : "+gp.player.health,  40,  560);
 
     }
 
@@ -662,7 +928,7 @@ public class UI {
 
 
                     }
-                    if (btnSpeedUpgrade.contains(mousePoint) && gp.player.speedMultiplier < 1.32) {
+                    if (btnSpeedUpgrade1.contains(mousePoint) && gp.player.speedMultiplier == 1) {
                         gp.player.speedMultiplier += 0.08;
 
                         gp.mouseH.mousePressedVar = false;
@@ -670,7 +936,31 @@ public class UI {
                         gp.playerXP.cPUsed += 1;
 
                     }
-                    if (btnEnduranceUpgrade.contains(mousePoint) && gp.player.maxEndurance < 8) {
+                    if (btnSpeedUpgrade2.contains(mousePoint) && gp.player.speedMultiplier > 1 && gp.player.speedMultiplier < 1.15) {
+                        gp.player.speedMultiplier += 0.08;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnSpeedUpgrade3.contains(mousePoint) && gp.player.speedMultiplier > 1.09 && gp.player.speedMultiplier < 1.23) {
+                        gp.player.speedMultiplier += 0.08;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnSpeedUpgrade4.contains(mousePoint) && gp.player.speedMultiplier > 1.17 && gp.player.speedMultiplier < 1.31) {
+                        gp.player.speedMultiplier += 0.08;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnEnduranceUpgrade1.contains(mousePoint) && gp.player.maxEndurance == 4) {
                         gp.player.maxEndurance += 1;
 
                         gp.mouseH.mousePressedVar = false;
@@ -678,7 +968,31 @@ public class UI {
                         gp.playerXP.cPUsed += 1;
 
                     }
-                    if (btnStrengthUpgrade.contains(mousePoint) && gp.player.strengthMultiplier < 5) {
+                    if (btnEnduranceUpgrade2.contains(mousePoint) && gp.player.maxEndurance == 5) {
+                        gp.player.maxEndurance += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnEnduranceUpgrade3.contains(mousePoint) && gp.player.maxEndurance == 6) {
+                        gp.player.maxEndurance += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnEnduranceUpgrade4.contains(mousePoint) && gp.player.maxEndurance == 7) {
+                        gp.player.maxEndurance += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnStrengthUpgrade1.contains(mousePoint) && gp.player.strengthMultiplier == 1) {
                         gp.player.strengthMultiplier += 1;
 
                         gp.mouseH.mousePressedVar = false;
@@ -686,7 +1000,63 @@ public class UI {
                         gp.playerXP.cPUsed += 1;
 
                     }
-                    if (btnRFortune.contains(mousePoint) && gp.player.ressourcesFortune < 3) {
+                    if (btnStrengthUpgrade2.contains(mousePoint) && gp.player.strengthMultiplier == 2) {
+                        gp.player.strengthMultiplier += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnStrengthUpgrade3.contains(mousePoint) && gp.player.strengthMultiplier == 3) {
+                        gp.player.strengthMultiplier += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnStrengthUpgrade4.contains(mousePoint) && gp.player.strengthMultiplier == 4) {
+                        gp.player.strengthMultiplier += 1;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnExpUpgrade1.contains(mousePoint) && gp.player.expMultiplier == 1) {
+                        gp.player.expMultiplier += 0.5;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnExpUpgrade2.contains(mousePoint) && gp.player.expMultiplier > 1 && gp.player.expMultiplier < 1.99) {
+                        gp.player.expMultiplier += 0.5;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnExpUpgrade3.contains(mousePoint) && gp.player.expMultiplier > 1.51 && gp.player.expMultiplier < 2.49) {
+                        gp.player.expMultiplier += 0.5;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnExpUpgrade4.contains(mousePoint) && gp.player.expMultiplier > 2.01 && gp.player.expMultiplier < 2.99) {
+                        gp.player.expMultiplier += 0.5;
+
+                        gp.mouseH.mousePressedVar = false;
+                        gp.playerXP.cPAvailable -= 1;
+                        gp.playerXP.cPUsed += 1;
+
+                    }
+                    if (btnRFortune.contains(mousePoint) && gp.player.ressourcesFortune < 2) {
                         gp.player.ressourcesFortune += 1;
 
                         gp.mouseH.mousePressedVar = false;
@@ -695,7 +1065,7 @@ public class UI {
 
                     }
                     if (btnGoldFortune.contains(mousePoint) && gp.player.goldFortune < 2) {
-                        gp.player.goldFortune += 0.25;
+                        gp.player.goldFortune += 1;
 
                         gp.mouseH.mousePressedVar = false;
                         gp.playerXP.cPAvailable -= 1;

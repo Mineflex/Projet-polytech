@@ -47,7 +47,8 @@ public class Player extends Entity{
     public int enduranceCooldown; //duree de la recuperation de l'endurance
     public int strengthMultiplier;
     public int ressourcesFortune;
-    public float goldFortune;
+    public int goldFortune;
+    public double expMultiplier;
     public boolean canViewHealthBar; //Voir la vie du core meme a distance
     boolean repairKit; //Repare petit a petit les defenses si il est tres tres proche d'elles
 
@@ -110,6 +111,7 @@ public class Player extends Entity{
         strengthMultiplier=1;
         ressourcesFortune=1;
         goldFortune=1;
+        expMultiplier=1;
         canViewHealthBar=false; //Voir la vie du core meme a distance
         repairKit=false; //Repare petit a petit les defenses si il est tres tres proche d'elles
         projectile=  new CanonBall(gp);

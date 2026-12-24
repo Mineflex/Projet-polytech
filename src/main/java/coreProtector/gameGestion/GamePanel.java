@@ -307,14 +307,14 @@ public class GamePanel extends JPanel implements  Runnable{
                 itm[i].draw(g2,this);
             }
         }
-        for(int i=0;i<monster.length; i++){
-            if(monster[i]!=null){
-                monster[i].draw(g2);
-            }
-        }
         for(int i=0;i<defense.length; i++){
             if(defense[i]!=null){
                 defense[i].draw(g2);
+            }
+        }
+        for(int i=0;i<monster.length; i++){
+            if(monster[i]!=null){
+                monster[i].draw(g2);
             }
         }
         for(int i=0;i<projectileList.size(); i++){

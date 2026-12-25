@@ -357,6 +357,10 @@ public class Player extends Entity{
                     rock+=1*gp.itm[index].stack * ressourcesFortune;
                     gp.itm[index]=null;
                     break;
+                case "RubyItem":
+                    rubis+=1*gp.itm[index].stack * ressourcesFortune;
+                    gp.itm[index]=null;
+                    break;
             }
 
         }

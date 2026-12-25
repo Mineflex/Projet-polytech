@@ -63,7 +63,7 @@ public class UI {
     BufferedImage rock=null;
     BufferedImage iron=null;
     BufferedImage titane=null;
-    BufferedImage rubis=null;
+    BufferedImage ruby=null;
     BufferedImage onyx=null;
     BufferedImage chargedRock=null;
     BufferedImage volcanicRock=null;
@@ -126,6 +126,8 @@ public class UI {
             rock = ImageIO.read(getClass().getResourceAsStream("/UI/stone_ui.png"));
             iron = ImageIO.read(getClass().getResourceAsStream("/UI/iron_ui.png"));
             onyx = ImageIO.read(getClass().getResourceAsStream("/UI/onyx_ui.png"));
+            ruby = ImageIO.read(getClass().getResourceAsStream("/UI/ruby_ui.png"));
+
 
             //défenses
             canon = ImageIO.read(getClass().getResourceAsStream("/defense/canon/lvl1_canon_sprite05.png"));
@@ -747,6 +749,11 @@ public class UI {
         g2.setFont(arial_20);
         g2.setColor(Color.white);
         g2.drawString("×" + gp.player.onyx, 215, 95);
+
+        g2.drawImage(ruby, 155, 115, ruby.getWidth() *2 ,ruby.getHeight() *2,null);
+        g2.setFont(arial_20);
+        g2.setColor(Color.white);
+        g2.drawString("×" + gp.player.rubis, 215, 160);
 
         //runes (il faudra finir cette partie une fois les sprites finis)
         g2.setColor(Color.white);

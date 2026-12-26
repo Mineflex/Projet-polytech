@@ -58,6 +58,7 @@ public class GamePanel extends JPanel implements  Runnable{
 
     public Entity monster[] = new Entity[1000];
     public Entity defense[] = new Entity[1000];
+    public Entity core[] = new Entity[9];
 
 
 
@@ -326,6 +327,11 @@ public class GamePanel extends JPanel implements  Runnable{
         for(int i=0;i<defense.length; i++){
             if(defense[i]!=null){
                 defense[i].draw(g2);
+            }
+        }
+        for(int i=0;i<core.length; i++){
+            if(core[i]!=null){
+                core[i].draw(g2);
             }
         }
         for(int i=0;i<monster.length; i++){

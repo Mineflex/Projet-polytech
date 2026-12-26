@@ -29,7 +29,7 @@ public class FlameThrower extends Entity{
         this.gp=gp;
         hitBox=new Rectangle(0 + gp.scale *8*sizeMultiplier,0 + gp.scale *8*sizeMultiplier ,gp.scale*16*sizeMultiplier,gp.scale*16*sizeMultiplier);
         hitBoxDefaultY=hitBox.y;
-
+        hitBoxDefaultX=hitBox.x;
         builtCost = new ArrayList<>(
                 Arrays.asList(
                         0, //gold

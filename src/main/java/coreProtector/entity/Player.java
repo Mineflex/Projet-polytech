@@ -85,8 +85,8 @@ public class Player extends Entity{
     public void setDefaultValues(){
         //ici qu'il faut changer les valeurs si jamais :)
         //Ses coordonnées et propriétées lors du spawn ou après gameOver
-        worldx = gp.tileSize *125;
-        worldy = gp.tileSize *125;
+        worldx = gp.tileSize *130;
+        worldy = gp.tileSize *130;
         speed = 4 ;
         direction= "up";
         //inventaire lors du spawn ou après gameOver
@@ -203,7 +203,7 @@ public class Player extends Entity{
                     //projectile.set(worldx,worldy,direction,true,this);
                     gp.projectileList.add(projectile);
                 }
-            if ( !attacking && keyH.sprintPressed != true){
+            if ( !attacking && (keyH.sprintPressed != true || endurance<=0 )){
                 speed = 4;
             }
 
@@ -221,7 +221,7 @@ public class Player extends Entity{
             pickupItem(itemIndex);
 
             int monsterIndex=gp.collisionM.checkEntity(this, gp.monster);
-
+            //int defenseIndex = gp.collisionM.checkEntity(this, gp.defense);
 
 
             //si il n'est pas bloquer par un bloc avec collision, il avance /!\ 00: haut gauche de l'ecran

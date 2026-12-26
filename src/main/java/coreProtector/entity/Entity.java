@@ -57,8 +57,12 @@ public class Entity {
     public void setAction(){
 
     }
+    public void setActionCore(){
+
+    }
     public void update(){
         setAction();
+        setActionCore();
 
         collisionOn=false;
         gp.collisionM.checkTile(this);
@@ -101,6 +105,8 @@ public class Entity {
             }
             spriteCounter=0;
         }
+
+
 
     }
 

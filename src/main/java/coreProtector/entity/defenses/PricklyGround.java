@@ -32,6 +32,7 @@ public class PricklyGround extends Entity{
         this.gp=gp;
         hitBox=new Rectangle(0 ,0  ,0,0);
         hitBoxDefaultY=hitBox.y;
+        hitBoxDefaultX=hitBox.x;
         nextLevel = new PricklyGround2(gp);
         builtCost = new ArrayList<>(
                 Arrays.asList(

@@ -1,7 +1,9 @@
 package coreProtector.gameGestion;
 
+import coreProtector.entity.defenses.CoreBox;
+import coreProtector.entity.defenses.CoreVisualDown;
+import coreProtector.entity.defenses.CoreVisualUp;
 import coreProtector.entity.mobs.Goblin;
-import coreProtector.entity.mobs.Slime;
 import coreProtector.entity.naturalResources.*;
 import coreProtector.items.ExperienceOrb;
 
@@ -104,14 +106,66 @@ public class AssetSetter {
 
         }
 
+        gp.monster[400]=new Goblin(gp);
+        gp.monster[400].worldx=118 * gp.tileSize;
+        gp.monster[400].worldy=125 * gp.tileSize;
 
+        gp.monster[401]=new Goblin(gp);
+        gp.monster[401].worldx=118 * gp.tileSize;
+        gp.monster[401].worldy=124 * gp.tileSize;
 
-
-
+        gp.monster[402]=new Goblin(gp);
+        gp.monster[402].worldx=118 * gp.tileSize;
+        gp.monster[402].worldy=126 * gp.tileSize;
 
     }
 
     public  void  setDefense(){
+
+        gp.defense[0]=new CoreBox(gp);
+        gp.defense[0].worldx=125* gp.tileSize;
+        gp.defense[0].worldy=125* gp.tileSize;
+
+        gp.core[1]=new CoreVisualUp(gp);
+        gp.core[1].worldx=124* gp.tileSize;
+        gp.core[1].worldy=124* gp.tileSize;
+        gp.core[1].direction="up";
+
+        gp.core[2]=new CoreVisualUp(gp);
+        gp.core[2].worldx=125* gp.tileSize;
+        gp.core[2].worldy=124* gp.tileSize;
+        gp.core[2].direction="down";
+
+
+        gp.core[3]=new CoreVisualUp(gp);
+        gp.core[3].worldx=126* gp.tileSize;
+        gp.core[3].worldy=124* gp.tileSize;
+        gp.core[3].direction="left";
+
+        gp.core[4]=new CoreVisualUp(gp);
+        gp.core[4].worldx=124* gp.tileSize;
+        gp.core[4].worldy=125* gp.tileSize;
+        gp.core[4].direction="right";
+
+        gp.core[5]=new CoreVisualDown(gp);
+        gp.core[5].worldx=126* gp.tileSize;
+        gp.core[5].worldy=125* gp.tileSize;
+        gp.core[5].direction="up";
+
+        gp.core[6]=new CoreVisualDown(gp);
+        gp.core[6].worldx=124* gp.tileSize;
+        gp.core[6].worldy=126* gp.tileSize;
+        gp.core[6].direction="down";
+
+        gp.core[7]=new CoreVisualDown(gp);
+        gp.core[7].worldx=125* gp.tileSize;
+        gp.core[7].worldy=126* gp.tileSize;
+        gp.core[7].direction="left";
+
+        gp.core[8]=new CoreVisualDown(gp);
+        gp.core[8].worldx=126* gp.tileSize;
+        gp.core[8].worldy=126* gp.tileSize;
+        gp.core[8].direction="right";
 
 
     }

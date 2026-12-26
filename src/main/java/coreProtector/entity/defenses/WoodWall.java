@@ -27,6 +27,9 @@ public class WoodWall extends Entity {
         sizeMultiplier=1;
         hitBox=new Rectangle(0 + gp.scale *8*sizeMultiplier,0 + gp.scale *8*sizeMultiplier ,gp.scale*16*sizeMultiplier,gp.scale*16*sizeMultiplier);
         hitBoxDefaultY=hitBox.y;
+        hitBoxDefaultX=hitBox.x;
+
+
         level=1;
         maxLevel=2;
 

@@ -19,7 +19,7 @@ public class PricklyGround extends Entity{
         super(gp);
         projectile= new Invisible1(gp);
 
-        name= "Prickly Ground";
+        name= "Wooden Prickly Ground";
         level=1;
         maxLevel=2;
 

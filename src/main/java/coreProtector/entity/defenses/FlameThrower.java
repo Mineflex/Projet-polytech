@@ -1,7 +1,6 @@
 package coreProtector.entity.defenses;
 
 import coreProtector.entity.Entity;
-import coreProtector.entity.projectiles.CanonBall;
 import coreProtector.entity.projectiles.Fire;
 import coreProtector.gameGestion.GamePanel;
 
@@ -52,22 +51,22 @@ public class FlameThrower extends Entity{
     }
     public void getImage(){
 
-        up1=setup("/defense/Flamethrower/lvl1_flameT_sprite_10");
-        up2=setup("/defense/Flamethrower/lvl1_flameT_sprite_10");
-        up3=setup("/defense/Flamethrower/lvl1_flameT_sprite_10");
-        up4=setup("/defense/Flamethrower/lvl1_flameT_sprite_10");
-        down1=setup("/defense/Flamethrower/lvl1_flameT_sprite_08");
-        down2=setup("/defense/Flamethrower/lvl1_flameT_sprite_09");
-        down3=setup("/defense/Flamethrower/lvl1_flameT_sprite_08");
-        down4=setup("/defense/Flamethrower/lvl1_flameT_sprite_07");
-        left1=setup("/defense/Flamethrower/lvl1_flameT_sprite_05");
-        left2=setup("/defense/Flamethrower/lvl1_flameT_sprite_06");
-        left3=setup("/defense/Flamethrower/lvl1_flameT_sprite_05");
-        left4=setup("/defense/Flamethrower/lvl1_flameT_sprite_04");
-        right1=setup("/defense/Flamethrower/lvl1_flameT_sprite_02");
-        right2=setup("/defense/Flamethrower/lvl1_flameT_sprite_03");
-        right3=setup("/defense/Flamethrower/lvl1_flameT_sprite_02");
-        right4=setup("/defense/Flamethrower/lvl1_flameT_sprite_01");
+        up1=setup("/defense/flamethrower/lvl1_flameT_sprite_10");
+        up2=setup("/defense/flamethrower/lvl1_flameT_sprite_10");
+        up3=setup("/defense/flamethrower/lvl1_flameT_sprite_10");
+        up4=setup("/defense/flamethrower/lvl1_flameT_sprite_10");
+        down1=setup("/defense/flamethrower/lvl1_flameT_sprite_08");
+        down2=setup("/defense/flamethrower/lvl1_flameT_sprite_09");
+        down3=setup("/defense/flamethrower/lvl1_flameT_sprite_08");
+        down4=setup("/defense/flamethrower/lvl1_flameT_sprite_07");
+        left1=setup("/defense/flamethrower/lvl1_flameT_sprite_05");
+        left2=setup("/defense/flamethrower/lvl1_flameT_sprite_06");
+        left3=setup("/defense/flamethrower/lvl1_flameT_sprite_05");
+        left4=setup("/defense/flamethrower/lvl1_flameT_sprite_04");
+        right1=setup("/defense/flamethrower/lvl1_flameT_sprite_02");
+        right2=setup("/defense/flamethrower/lvl1_flameT_sprite_03");
+        right3=setup("/defense/flamethrower/lvl1_flameT_sprite_02");
+        right4=setup("/defense/flamethrower/lvl1_flameT_sprite_01");
         hitDown1=setup("/playerSprites/player_sprite16");
         hitDown2=setup("/playerSprites/player_sprite17");
         hitUp1=setup("/playerSprites/player_sprite18");

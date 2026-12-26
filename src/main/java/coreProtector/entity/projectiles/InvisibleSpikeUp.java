@@ -2,10 +2,10 @@ package coreProtector.entity.projectiles;
 
 import coreProtector.gameGestion.GamePanel;
 
-public class Invisible2 extends Projectile {
+public class InvisibleSpikeUp extends Projectile {
     //pour les sols piquant de lvl2 refractor si le nom ne convient pas
     GamePanel gp;
-    public Invisible2(GamePanel gp) {
+    public InvisibleSpikeUp(GamePanel gp) {
         super(gp);
         this.gp=gp;
 

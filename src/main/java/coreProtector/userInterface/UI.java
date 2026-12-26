@@ -3,7 +3,7 @@ import coreProtector.entity.Player;
 import coreProtector.entity.defenses.Canon;
 import coreProtector.entity.defenses.FlameThrower;
 import coreProtector.entity.defenses.WoodWall;
-import coreProtector.entity.defenses.PricklyGround;
+import coreProtector.entity.defenses.PricklyGround_wood;
 import coreProtector.gameGestion.*;
 
 import javax.imageio.ImageIO;
@@ -131,11 +131,11 @@ public class UI {
 
             //défenses
             canon = ImageIO.read(getClass().getResourceAsStream("/defense/canon/lvl1_canon_sprite05.png"));
-            flameThrower = ImageIO.read(getClass().getResourceAsStream("/defense/Flamethrower/lvl1_flameT_sprite_06.png"));
+            flameThrower = ImageIO.read(getClass().getResourceAsStream("/defense/flamethrower/lvl1_flameT_sprite_06.png"));
             wall =ImageIO.read(getClass().getResourceAsStream("/defense/wall/wood_wall_0.png"));
             //catapult (si on a le temps)
             //slingshot =
-            pricklyGround = ImageIO.read(getClass().getResourceAsStream("/defense/PricklyGround/pikpik_lvl1.png"));
+            pricklyGround = ImageIO.read(getClass().getResourceAsStream("/defense/pricklyground/pikpik_lvl1.png"));
             spearThrower =ImageIO.read(getClass().getResourceAsStream("/defense/upgrade.png"));
 
             //DEF8 (si on a le temps)
@@ -1229,7 +1229,7 @@ public class UI {
                                         break;
 
                                     case "pricklyGround":
-                                        PricklyGround defenseClass4 = new PricklyGround(gp);
+                                        PricklyGround_wood defenseClass4 = new PricklyGround_wood(gp);
 
                                         placeCost = defenseClass4.builtCost;
 

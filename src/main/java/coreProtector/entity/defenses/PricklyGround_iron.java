@@ -2,22 +2,22 @@ package coreProtector.entity.defenses;
 
 
 import coreProtector.entity.Entity;
-import coreProtector.entity.projectiles.Invisible2;
+import coreProtector.entity.projectiles.InvisibleSpikeUp;
 import coreProtector.gameGestion.GamePanel;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class PricklyGround2 extends Entity{
+public class PricklyGround_iron extends Entity{
 
 
     GamePanel gp;
 
 
-    public PricklyGround2(GamePanel gp) {
+    public PricklyGround_iron(GamePanel gp) {
         super(gp);
-        projectile= new Invisible2(gp);
+        projectile= new InvisibleSpikeUp(gp);
 
         name= "Iron Prickly Ground";
         level=2;
@@ -57,22 +57,22 @@ public class PricklyGround2 extends Entity{
     }
     public void getImage(){
 
-        up1=setup("/defense/PricklyGround/pikpik_lvl2");
-        up2=setup("/defense/PricklyGround/pikpik_lvl2");
-        up3=setup("/defense/PricklyGround/pikpik_lvl2");
-        up4=setup("/defense/PricklyGround/pikpik_lvl2");
-        down1=setup("/defense/PricklyGround/pikpik_lvl2");
-        down2=setup("/defense/PricklyGround/pikpik_lvl2");
-        down3=setup("/defense/PricklyGround/pikpik_lvl2");
-        down4=setup("/defense/PricklyGround/pikpik_lvl2");
-        left1=setup("/defense/PricklyGround/pikpik_lvl2");
-        left2=setup("/defense/PricklyGround/pikpik_lvl2");
-        left3=setup("/defense/PricklyGround/pikpik_lvl2");
-        left4=setup("/defense/PricklyGround/pikpik_lvl2");
-        right1=setup("/defense/PricklyGround/pikpik_lvl2");
-        right2=setup("/defense/PricklyGround/pikpik_lvl2");
-        right3=setup("/defense/PricklyGround/pikpik_lvl2");
-        right4=setup("/defense/PricklyGround/pikpik_lvl2");
+        up1=setup("/defense/pricklyground/pikpik_lvl2");
+        up2=setup("/defense/pricklyground/pikpik_lvl2");
+        up3=setup("/defense/pricklyground/pikpik_lvl2");
+        up4=setup("/defense/pricklyground/pikpik_lvl2");
+        down1=setup("/defense/pricklyground/pikpik_lvl2");
+        down2=setup("/defense/pricklyground/pikpik_lvl2");
+        down3=setup("/defense/pricklyground/pikpik_lvl2");
+        down4=setup("/defense/pricklyground/pikpik_lvl2");
+        left1=setup("/defense/pricklyground/pikpik_lvl2");
+        left2=setup("/defense/pricklyground/pikpik_lvl2");
+        left3=setup("/defense/pricklyground/pikpik_lvl2");
+        left4=setup("/defense/pricklyground/pikpik_lvl2");
+        right1=setup("/defense/pricklyground/pikpik_lvl2");
+        right2=setup("/defense/pricklyground/pikpik_lvl2");
+        right3=setup("/defense/pricklyground/pikpik_lvl2");
+        right4=setup("/defense/pricklyground/pikpik_lvl2");
         hitDown1=setup("/playerSprites/player_sprite16");
         hitDown2=setup("/playerSprites/player_sprite17");
         hitUp1=setup("/playerSprites/player_sprite18");

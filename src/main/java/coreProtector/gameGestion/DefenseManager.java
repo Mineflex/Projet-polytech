@@ -2,14 +2,8 @@ package coreProtector.gameGestion;
 
 import coreProtector.entity.defenses.Canon;
 import coreProtector.entity.defenses.FlameThrower;
-import coreProtector.entity.defenses.PricklyGround;
+import coreProtector.entity.defenses.PricklyGround_wood;
 import coreProtector.entity.defenses.WoodWall;
-
-import javax.imageio.ImageIO;
-import java.awt.Graphics ;
-
-import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 public class DefenseManager {
 
@@ -49,7 +43,7 @@ public class DefenseManager {
 
                             break;
                         case "pricklyGround":
-                            gp.defense[i] = new PricklyGround(gp);
+                            gp.defense[i] = new PricklyGround_wood(gp);
                             break;
                     }
 
@@ -75,7 +69,7 @@ public class DefenseManager {
 
                             break;
                         case "pricklyGround":
-                            gp.defense[i] = new PricklyGround(gp);
+                            gp.defense[i] = new PricklyGround_wood(gp);
                             break;
                     }
 
@@ -102,7 +96,7 @@ public class DefenseManager {
 
                             break;
                         case "pricklyGround":
-                            gp.defense[i] = new PricklyGround(gp);
+                            gp.defense[i] = new PricklyGround_wood(gp);
                             break;
                     }
 
@@ -130,7 +124,7 @@ public class DefenseManager {
 
                             break;
                         case "pricklyGround":
-                            gp.defense[i] = new PricklyGround(gp);
+                            gp.defense[i] = new PricklyGround_wood(gp);
                             break;
                     }
 

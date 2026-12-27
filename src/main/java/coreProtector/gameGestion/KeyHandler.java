@@ -81,6 +81,17 @@ public class KeyHandler implements KeyListener {
             }
         }
 
+        if (code==KeyEvent.VK_K){
+            for (int i =0; i < gp.defense.length; i++) {
+                if (gp.defense[i] != null && gp.defense[i].name=="Core Box") {
+                    gp.defense[i].life=0;
+                    gp.ui.uiGameover = true;
+
+                }
+
+            }
+        }
+
     }
 
     @Override

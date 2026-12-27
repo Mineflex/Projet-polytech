@@ -67,8 +67,8 @@ public class Entity {
         collisionOn=false;
         gp.collisionM.checkTile(this);
         gp.collisionM.checkItem(this, false);
-        gp.collisionM.checkPlayer(this);
-        gp.collisionM.checkEntity(this, gp.monster);
+        //gp.collisionM.checkPlayer(this);
+        //gp.collisionM.checkEntity(this, gp.monster);
         gp.collisionM.checkEntity(this,gp.defense);
 
         if (collisionOn==false){

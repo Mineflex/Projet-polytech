@@ -57,6 +57,8 @@ public class GamePanel extends JPanel implements  Runnable{
     public DayCycle dayCycle = new DayCycle();
 
     public Entity monster[] = new Entity[1000];
+    public Entity ressources[] = new Entity[1000];
+
     public Entity defense[] = new Entity[1000];
     public Entity core[] = new Entity[9];
 
@@ -151,7 +153,18 @@ public class GamePanel extends JPanel implements  Runnable{
                 defense[i].update();
             }
             if (defense[i] !=null && defense[i].life<=0) {
-                defense[i]=null;
+
+                if (defense[i].name=="Core Box"){
+
+                    GameState=GameOverState;
+
+
+
+                }else{
+                    defense[i]=null;
+                }
+
+
             }
         }
 
@@ -164,14 +177,37 @@ public class GamePanel extends JPanel implements  Runnable{
                 int stack;
                 switch (mob){
 
+
+
+                    case "Goblin Lvl1":
+                        playerXP.updateExperience(25);
+
+                        break;
+                }
+                monster[i]=null;
+
+
+            }
+        }
+
+
+        for (int i =0; i < ressources.length; i++){
+            if (ressources[i]!= null){
+                ressources[i].update();
+            }
+            if (ressources[i] !=null && ressources[i].life<=0){
+                String mob = ressources[i].name;
+                int stack;
+                switch (mob){
+
                     case "Oak Wood":
                         playerXP.updateExperience(5);
                         stack= rd.nextInt(3,5);
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new OakWoodItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -187,8 +223,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new DarkOakWoodItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -204,8 +240,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new CherryWoodItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -222,8 +258,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new BlazingWoodItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -234,8 +270,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new OnyxItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -250,8 +286,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new IronItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -265,8 +301,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new StoneItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -281,8 +317,8 @@ public class GamePanel extends JPanel implements  Runnable{
                         for (int j = 0; j < 9999; j++) {
                             if (itm[j]==null){
                                 itm[j]=new RubyItem(this);
-                                itm[j].worldX= monster[i].worldx+ monster[i].hitBox.width/2 ;
-                                itm[j].worldY=monster[i].worldy + monster[i].hitBox.height/2;
+                                itm[j].worldX= ressources[i].worldx+ ressources[i].hitBox.width/2 ;
+                                itm[j].worldY=ressources[i].worldy + ressources[i].hitBox.height/2;
                                 itm[j].stack=stack;
                                 break;
                             }
@@ -292,12 +328,9 @@ public class GamePanel extends JPanel implements  Runnable{
                         break;
 
 
-                    case "Goblin Lvl1":
-                        playerXP.updateExperience(25);
 
-                        break;
                 }
-                monster[i]=null;
+                ressources[i]=null;
 
 
             }
@@ -337,6 +370,12 @@ public class GamePanel extends JPanel implements  Runnable{
         for(int i=0;i<monster.length; i++){
             if(monster[i]!=null){
                 monster[i].draw(g2);
+            }
+        }
+
+        for(int i=0;i<ressources.length; i++){
+            if(ressources[i]!=null){
+                ressources[i].draw(g2);
             }
         }
         for(int i=0;i<projectileList.size(); i++){

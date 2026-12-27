@@ -51,8 +51,8 @@ public class AssetSetter {
                 x =   rd.nextInt(101,149);
 
                 y =   rd.nextInt(101,149);
-                for (int j = 0; j < gp.monster.length; j++) {
-                    while(gp.monster[j] !=null &&  (gp.monster[j].worldx ==x* gp.tileSize || gp.monster[j].worldx == (x+1) * gp.tileSize|| gp.monster[j].worldx == (x-1) * gp.tileSize ) && (gp.monster[j].worldy ==y* gp.tileSize || gp.monster[j].worldy == (y+1) * gp.tileSize )){
+                for (int j = 0; j < gp.ressources.length; j++) {
+                    while(gp.ressources[j] !=null &&  (gp.ressources[j].worldx ==x* gp.tileSize || gp.ressources[j].worldx == (x+1) * gp.tileSize|| gp.ressources[j].worldx == (x-1) * gp.tileSize ) && (gp.ressources[j].worldy ==y* gp.tileSize || gp.ressources[j].worldy == (y+1) * gp.tileSize )){
                         x =   rd.nextInt(105,145);
 
                         y =   rd.nextInt(105,145);
@@ -65,13 +65,13 @@ public class AssetSetter {
 
 
             if ( i <115){
-                gp.monster[i] = new StoneEntity(gp);
+                gp.ressources[i] = new StoneEntity(gp);
 
             }else {
-                gp.monster[i]=new IronEntity(gp);
+                gp.ressources[i]=new IronEntity(gp);
             }
-            gp.monster[i].worldx=x*gp.tileSize;
-            gp.monster[i].worldy=y*gp.tileSize;
+            gp.ressources[i].worldx=x*gp.tileSize;
+            gp.ressources[i].worldy=y*gp.tileSize;
 
         }
 
@@ -84,8 +84,8 @@ public class AssetSetter {
                 x =   rd.nextInt(101,149);
 
                 y =   rd.nextInt(101,149);
-                for (int j = 0; j < gp.monster.length; j++) {
-                    while (gp.monster[j] !=null && gp.monster[j].worldx == x * gp.tileSize && (gp.monster[j].worldy ==y* gp.tileSize || gp.monster[j].worldy == (y+1) * gp.tileSize )){
+                for (int j = 0; j < gp.ressources.length; j++) {
+                    while (gp.ressources[j] !=null && gp.ressources[j].worldx == x * gp.tileSize && (gp.ressources[j].worldy ==y* gp.tileSize || gp.ressources[j].worldy == (y+1) * gp.tileSize )){
                         x =   rd.nextInt(105,145);
 
                         y =   rd.nextInt(105,145);
@@ -95,14 +95,14 @@ public class AssetSetter {
             }
 
             if (i<250){
-                gp.monster[i] = new OakWoodEntity(gp);
+                gp.ressources[i] = new OakWoodEntity(gp);
 
             }
             else{
-                gp.monster[i] = new OakWoodEntity(gp);
+                gp.ressources[i] = new OakWoodEntity(gp);
             }
-            gp.monster[i].worldx=x*gp.tileSize;
-            gp.monster[i].worldy=y*gp.tileSize;
+            gp.ressources[i].worldx=x*gp.tileSize;
+            gp.ressources[i].worldy=y*gp.tileSize;
 
         }
 
@@ -117,6 +117,10 @@ public class AssetSetter {
         gp.monster[402]=new Goblin(gp);
         gp.monster[402].worldx=118 * gp.tileSize;
         gp.monster[402].worldy=126 * gp.tileSize;
+
+        gp.monster[403]=new Goblin(gp);
+        gp.monster[403].worldx=117 * gp.tileSize;
+        gp.monster[403].worldy=125 * gp.tileSize;
 
     }
 

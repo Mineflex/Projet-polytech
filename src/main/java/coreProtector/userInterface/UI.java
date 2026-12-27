@@ -1088,17 +1088,35 @@ public class UI {
             if (gp.mouseH.mousePressedVar) {
                 Point mousePoint = new Point(gp.mouseH.x, gp.mouseH.y);
                 if (btnRetry.contains(mousePoint)) {
-                    gp.GameState = gp.PlayState;
-                    uiGameover = false;
-                    gp.player.setDefaultValues();
-                    aSetter.setItem();
-                    aSetter.setMonster();
-                    gp.playerXP.setDefaultXP();
-                    gp.dayCycle.setDefaultTime();
+
                     //c'est mieux comme ça
                     for (int i =0; i < gp.defense.length; i++) {
                         gp.defense[i] = null;
                     }
+
+                    for (int i =0; i < gp.itm.length; i++) {
+                        gp.itm[i] = null;
+                    }
+                    for (int i =0; i < gp.monster.length; i++) {
+                        gp.monster[i] = null;
+                    }
+                    for (int i =0; i < gp.core.length; i++) {
+                        gp.core[i] = null;
+                    }
+
+
+                    gp.player.setDefaultValues();
+                    aSetter.setItem();
+                    gp.playerXP.setDefaultXP();
+                    gp.dayCycle.setDefaultTime();
+
+
+                    aSetter.setDefense();
+                    aSetter.setMonster();
+
+                    gp.GameState = gp.PlayState;
+                    uiGameover = false;
+                    gp.player.speed=4;
                 }
             }
 

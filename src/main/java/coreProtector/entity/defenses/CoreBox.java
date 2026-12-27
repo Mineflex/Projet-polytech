@@ -15,7 +15,7 @@ public class CoreBox extends Entity {
 
 
 
-        name= "CoreBox";
+        name= "Core Box";
         level=1;
         maxLevel=1;
 

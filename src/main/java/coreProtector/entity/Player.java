@@ -201,7 +201,7 @@ public class Player extends Entity{
                     hasHit=true;
 
                     //projectile.set(worldx,worldy,direction,true,this);
-                    gp.projectileList.add(projectile);
+                    //gp.projectileList.add(projectile);
                 }
             if ( !attacking && (keyH.sprintPressed != true || endurance<=0 )){
                 speed = 4;
@@ -220,8 +220,10 @@ public class Player extends Entity{
             int itemIndex =gp.collisionM.checkItem(this,true);
             pickupItem(itemIndex);
 
-            int monsterIndex=gp.collisionM.checkEntity(this, gp.monster);
+            //int monsterIndex=gp.collisionM.checkEntity(this, gp.monster);
             //int defenseIndex = gp.collisionM.checkEntity(this, gp.defense);
+            int ressourceIndex=gp.collisionM.checkEntity(this, gp.ressources);
+
 
 
             //si il n'est pas bloquer par un bloc avec collision, il avance /!\ 00: haut gauche de l'ecran
@@ -305,7 +307,10 @@ public class Player extends Entity{
             hitBox.height = hitzone.height;
 
             int monsterIndex = gp.collisionM.checkAttack(this, gp.monster);
-            hitEntity(monsterIndex);
+            int ressourceIndex = gp.collisionM.checkAttack(this, gp.ressources);
+
+            hitEntity(monsterIndex,1);
+            hitEntity(ressourceIndex,2);
 
             hitBox.x = oldX;
             hitBox.y = oldY;
@@ -366,12 +371,22 @@ public class Player extends Entity{
         }
 
     }
-    public void hitEntity( int i){
+    public void hitEntity( int i, int type){
 
         if (i !=999 && hasHit==true){
-                gp.monster[i].life-=1*strengthMultiplier;
-                hasHit=false;
 
+            if (type==1){
+                gp.monster[i].life-=1*strengthMultiplier;
+
+            }
+            if(type==2){
+                gp.ressources[i].life-=1*strengthMultiplier;
+
+            }
+
+
+
+            hasHit=false;
 
 
         }

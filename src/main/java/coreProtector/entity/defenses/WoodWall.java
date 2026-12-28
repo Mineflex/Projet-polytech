@@ -19,6 +19,8 @@ public class WoodWall extends Entity {
 
 
         name= "WoodWall";
+        DefType="Wall";
+
         speed =0;
         maxLife=10;
         life=maxLife;

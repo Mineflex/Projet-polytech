@@ -158,6 +158,11 @@ public class GamePanel extends JPanel implements  Runnable{
 
                     GameState=GameOverState;
 
+                    ui.uiGameover = true;
+
+
+
+
 
 
                 }else{

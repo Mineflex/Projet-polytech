@@ -18,6 +18,8 @@ public class StoneWall extends Entity {
 
 
         name= "StoneWall";
+        DefType="Wall";
+
         speed =0;
         maxLife=30;
         life=maxLife;

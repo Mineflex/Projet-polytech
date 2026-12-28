@@ -20,6 +20,8 @@ public class PricklyGround_wood extends Entity{
         projectile= new InvisibleSpike(gp);
 
         name= "Wooden Prickly Ground";
+        DefType="Spick";
+
         level=1;
         maxLevel=2;
 

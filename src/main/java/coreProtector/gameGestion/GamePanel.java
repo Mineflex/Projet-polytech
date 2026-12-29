@@ -89,6 +89,7 @@ public class GamePanel extends JPanel implements  Runnable{
         aSetter.setMonster();
         aSetter.setDefense();
         GameState = PlayState;
+        player.setDefaultValues();
         playerXP.setDefaultXP();
         dayCycle.setDefaultTime();
     }

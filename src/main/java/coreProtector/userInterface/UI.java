@@ -1104,19 +1104,9 @@ public class UI {
                         gp.core[i] = null;
                     }
 
-
-                    gp.player.setDefaultValues();
-                    aSetter.setItem();
-                    gp.playerXP.setDefaultXP();
-                    gp.dayCycle.setDefaultTime();
-
-
-                    aSetter.setDefense();
-                    aSetter.setMonster();
-
-                    gp.GameState = gp.PlayState;
+                    gp.setupGame();
                     uiGameover = false;
-                    gp.player.speed=4;
+
                 }
             }
 

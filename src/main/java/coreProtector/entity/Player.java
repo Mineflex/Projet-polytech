@@ -221,7 +221,9 @@ public class Player extends Entity{
             pickupItem(itemIndex);
 
             //int monsterIndex=gp.collisionM.checkEntity(this, gp.monster);
-            //int defenseIndex = gp.collisionM.checkEntity(this, gp.defense);
+            Entity[] core = new Entity[1];
+            core[0]= gp.defense[0];
+            int defenseIndex = gp.collisionM.checkEntity(this, core);
             int ressourceIndex=gp.collisionM.checkEntity(this, gp.ressources);
 
 

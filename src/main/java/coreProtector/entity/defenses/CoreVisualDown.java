@@ -3,6 +3,8 @@ package coreProtector.entity.defenses;
 import coreProtector.entity.Entity;
 import coreProtector.gameGestion.GamePanel;
 
+import java.awt.*;
+
 public class CoreVisualDown extends Entity {
 
 
@@ -18,12 +20,15 @@ public class CoreVisualDown extends Entity {
         maxLevel=1;
 
         speed =0;
-        maxLife=9999999;
+        maxLife=1;
         life=maxLife;
         int defenseLevel=1;
         this.gp=gp;
         sizeMultiplier=1;
         direction="up";
+        hitBox=new Rectangle(0 ,0,0,0);
+        hitBoxDefaultY=hitBox.y;
+        hitBoxDefaultX=hitBox.x;
 
 
         getImage();

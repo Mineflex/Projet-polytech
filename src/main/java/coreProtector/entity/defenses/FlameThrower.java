@@ -19,6 +19,8 @@ public class FlameThrower extends Entity{
         projectile=  new Fire(gp);
 
         name= "Flame Thrower";
+        DefType="Fire";
+
         speed =0;
         maxLife=5;
         life=maxLife;
@@ -79,7 +81,7 @@ public class FlameThrower extends Entity{
 
 
 
-    }public void setAction(){
+    }public void setAction( ){
         cooldown--;
         if (cooldown<=0){
 

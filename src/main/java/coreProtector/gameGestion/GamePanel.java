@@ -89,6 +89,7 @@ public class GamePanel extends JPanel implements  Runnable{
         aSetter.setMonster();
         aSetter.setDefense();
         GameState = PlayState;
+        player.setDefaultValues();
         playerXP.setDefaultXP();
         dayCycle.setDefaultTime();
     }
@@ -157,6 +158,11 @@ public class GamePanel extends JPanel implements  Runnable{
                 if (defense[i].name=="Core Box"){
 
                     GameState=GameOverState;
+
+                    ui.uiGameover = true;
+
+
+
 
 
 

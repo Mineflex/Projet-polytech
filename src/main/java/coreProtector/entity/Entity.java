@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Entity {
-    GamePanel gp;
+    protected GamePanel gp;
 
     public  int worldx,worldy; //position des entitées en fonction de la map, et pas de l'ecran
     public int speed; //vitesse des entitées
@@ -24,6 +24,10 @@ public class Entity {
     public int life=1;
     public boolean hasHit=false;
     public boolean alive=true;
+    public int DefCollisionIndex ;
+    public String DefType;
+
+
 
     public BufferedImage up1, up2, up3,up4,down1,down2,down3,down4,left1,left2,left3,left4,right1,right2,right3,right4; //L'ensembles des sprites pour chaque animation de chaque entitées
     public BufferedImage hitUp1, hitUp2, hitDown1,hitDown2,hitLeft1,hitLeft2,hitRight1,hitRight2;
@@ -69,7 +73,7 @@ public class Entity {
         gp.collisionM.checkItem(this, false);
         //gp.collisionM.checkPlayer(this);
         //gp.collisionM.checkEntity(this, gp.monster);
-        gp.collisionM.checkEntity(this,gp.defense);
+        DefCollisionIndex= gp.collisionM.checkEntity(this,gp.defense);
 
         if (collisionOn==false){
             switch (direction){

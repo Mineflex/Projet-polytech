@@ -16,11 +16,13 @@ public class CoreBox extends Entity {
 
 
         name= "Core Box";
+        DefType="Core";
+
         level=1;
         maxLevel=1;
 
         speed =0;
-        maxLife=500;
+        maxLife=100;
         life=maxLife;
         int defenseLevel=1;
         this.gp=gp;

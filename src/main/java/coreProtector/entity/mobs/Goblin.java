@@ -18,6 +18,9 @@ public class Goblin extends Entity {
         maxLife=10;
         life=maxLife;
         direction="right";
+        cooldown=0;
+        maxCooldown=60*2;
+        strength=2;
 
         hitBox=new Rectangle(0 + gp.scale *8*sizeMultiplier,0 + gp.scale *8*sizeMultiplier ,gp.scale*16*sizeMultiplier,gp.scale*16*sizeMultiplier);
         hitBoxDefaultX=hitBox.x;
@@ -54,6 +57,32 @@ public class Goblin extends Entity {
 
 
     }public void setAction(){
+
+
+            if (collisionOn && DefCollisionIndex != 999) {
+
+                if (this.gp.defense[DefCollisionIndex] != null
+                        && gp.defense[DefCollisionIndex].DefType != null
+                        && !gp.defense[DefCollisionIndex].DefType.equals("Spick")) {
+
+                    cooldown--;
+
+                    if (cooldown <= 0) {
+
+                        gp.defense[DefCollisionIndex].life -= strength;
+
+                        cooldown = maxCooldown;
+                    }
+                }
+            }
+
+
+
+
+
+
+
+
 
     }
 }

@@ -22,6 +22,8 @@ public class Canon extends Entity {
 
 
         name= "Canon";
+        DefType="Canon";
+
         level=1;
         maxLevel=2;
 

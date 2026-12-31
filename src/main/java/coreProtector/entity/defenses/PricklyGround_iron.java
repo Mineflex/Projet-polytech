@@ -20,6 +20,7 @@ public class PricklyGround_iron extends Entity{
         projectile= new InvisibleSpikeUp(gp);
 
         name= "Iron Prickly Ground";
+        DefType="Spick";
         level=2;
         maxLevel=2;
 

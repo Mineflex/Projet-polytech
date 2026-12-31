@@ -107,19 +107,19 @@ public class AssetSetter {
         }
 
         gp.monster[400]=new Goblin(gp);
-        gp.monster[400].worldx=118 * gp.tileSize;
+        gp.monster[400].worldx=114 * gp.tileSize;
         gp.monster[400].worldy=125 * gp.tileSize;
 
         gp.monster[401]=new Goblin(gp);
-        gp.monster[401].worldx=118 * gp.tileSize;
+        gp.monster[401].worldx=114 * gp.tileSize;
         gp.monster[401].worldy=124 * gp.tileSize;
 
         gp.monster[402]=new Goblin(gp);
-        gp.monster[402].worldx=118 * gp.tileSize;
+        gp.monster[402].worldx=114 * gp.tileSize;
         gp.monster[402].worldy=126 * gp.tileSize;
 
         gp.monster[403]=new Goblin(gp);
-        gp.monster[403].worldx=117 * gp.tileSize;
+        gp.monster[403].worldx=114 * gp.tileSize;
         gp.monster[403].worldy=125 * gp.tileSize;
 
     }

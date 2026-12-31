@@ -249,7 +249,7 @@ public class UI {
             g2.setColor(Color.black);
             g2.drawRoundRect( 80, 35 , 500,50,20,20);
             g2.setColor(Color.red);
-            g2.fillRoundRect(80 ,36,499,49,20,20);
+            g2.fillRoundRect(80 ,36,499*gp.defense[0].life/gp.defense[0].maxLife,49,20,20);
         }
         g2.setColor(Color.black);
         g2.drawRoundRect(100, 85, 300, 20, 10, 10);
@@ -1104,19 +1104,9 @@ public class UI {
                         gp.core[i] = null;
                     }
 
-
-                    gp.player.setDefaultValues();
-                    aSetter.setItem();
-                    gp.playerXP.setDefaultXP();
-                    gp.dayCycle.setDefaultTime();
-
-
-                    aSetter.setDefense();
-                    aSetter.setMonster();
-
-                    gp.GameState = gp.PlayState;
+                    gp.setupGame();
                     uiGameover = false;
-                    gp.player.speed=4;
+
                 }
             }
 
